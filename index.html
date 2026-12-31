@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FillMandarin AI — Learn Chinese HSK 1–6</title>
+<meta name="description" content="FillMandarin AI — a complete interactive platform for learning Mandarin Chinese from HSK 1 to HSK 6: vocabulary, flashcards, quizzes, reading, writing, translation and an AI tutor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7d6f'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='serif'%3E%E6%96%87%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Boot splash -->
+<div id="splash" class="splash">
+  <div class="splash-brand">
+    <span class="logo-mark" aria-hidden="true">文</span>
+    <div class="splash-name">FillMandarin <em>AI</em></div>
+  </div>
+  <div class="spinner" role="status" aria-label="Loading"></div>
+  <div id="splashMsg" class="splash-msg">Loading …</div>
+</div>
+
+<!-- Onboarding (rendered by js/views/onboarding.js) -->
+<div id="onboarding" class="onboarding" hidden></div>
+
+<!-- Main shell -->
+<div id="shell" class="shell" hidden>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <span class="logo-mark" aria-hidden="true">文</span>
+      <div class="brand-text">
+        <strong>FillMandarin <em>AI</em></strong>
+        <span data-i18n="app.tagline">Learn Chinese, HSK 1–6</span>
+      </div>
+    </div>
+
+    <nav id="nav" class="nav" aria-label="Main">
+      <button class="nav-item" data-route="home"><span class="nav-ic" data-icon="home"></span><span data-i18n="nav.home">Home</span></button>
+      <button class="nav-item" data-route="flashcards"><span class="nav-ic" data-icon="cards"></span><span data-i18n="nav.flashcards">Flashcards</span></button>
+      <button class="nav-item" data-route="quiz"><span class="nav-ic" data-icon="quiz"></span><span data-i18n="nav.quiz">Quiz</span></button>
+      <button class="nav-item" data-route="reading"><span class="nav-ic" data-icon="book"></span><span data-i18n="nav.reading">Reading Practice</span></button>
+      <button class="nav-item" data-route="assistant"><span class="nav-ic" data-icon="bot"></span><span data-i18n="nav.assistant">AI Assistant</span></button>
+      <button class="nav-item" data-route="typer"><span class="nav-ic" data-icon="keyboard"></span><span data-i18n="nav.typer">Mandarin Typer</span></button>
+      <button class="nav-item" data-route="profile"><span class="nav-ic" data-icon="user"></span><span data-i18n="nav.profile">Profile</span></button>
+      <button class="nav-item" data-route="settings"><span class="nav-ic" data-icon="settings"></span><span data-i18n="nav.settings">Settings</span></button>
+      <button class="nav-item" data-route="contact"><span class="nav-ic" data-icon="message"></span><span data-i18n="nav.contact">Contact</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="sideLevel" class="chip chip-btn" data-route="profile" title="HSK level">
+        <span class="nav-ic" data-icon="graduation"></span><span id="sideLevelText">HSK 1</span>
+      </button>
+      <div class="sidebar-foot-row">
+        <button id="themeQuick" class="icon-btn" title="Toggle theme"><span data-icon="moon"></span></button>
+        <div class="lang-quick" id="langQuick"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="main" class="main">
+    <header id="topbar" class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" title="Menu"><span data-icon="menu"></span></button>
+      <h1 id="viewTitle" class="view-title">Home</h1>
+      <div class="top-actions">
+        <button id="activeSessionChip" class="chip chip-btn chip-session" hidden>
+          <span data-icon="clock"></span><span id="activeSessionText">Quiz 00:00</span>
+        </button>
+        <button id="aiStatusChip" class="chip chip-ai" title="" hidden>
+          <span class="dot"></span><span id="aiStatusText">AI</span>
+        </button>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Dim overlay behind the mobile nav drawer -->
+<div id="navScrim" class="scrim nav-scrim" hidden></div>
+
+<!-- Word info panel (right slide-over), rendered by js/views/panel.js -->
+<aside id="wordPanel" class="word-panel" aria-hidden="true" hidden></aside>
+<div id="panelScrim" class="scrim" hidden></div>
+
+<!-- Floating quiz session widget -->
+<button id="sessionWidget" class="session-widget" hidden>
+  <span class="nav-ic" data-icon="clock"></span>
+  <span>
+    <strong id="swTitle">Quiz</strong><br>
+    <span id="swTime" class="mono">00:00</span> <span data-i18n="quiz.remaining">remaining</span>
+  </span>
+</button>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

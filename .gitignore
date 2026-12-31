@@ -1,0 +1,7 @@
+# FillMandarin AI
+node_modules/
+.env
+api/.env
+*.log
+.DS_Store
+Thumbs.db

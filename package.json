@@ -1,0 +1,11 @@
+{
+  "name": "filmandarin-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FillMandarin AI — complete HSK 1-6 Mandarin learning platform (static frontend + zero-dependency AI proxy server).",
+  "scripts": {
+    "start": "node api/server.js",
+    "validate": "node tools/validate-data.js"
+  }
+}
